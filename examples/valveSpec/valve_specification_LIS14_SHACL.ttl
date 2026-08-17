@@ -1,0 +1,130 @@
+@prefix ex: <https://example.org/valve-lis14-shacl#> .
+@prefix lis: <http://rds.posccaesar.org/ontology/lis14/rdl/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/valve-lis14-shacl>
+    a owl:Ontology ;
+    rdfs:label "Valve specification and Supplier X bid - LIS 14 / IDO + SHACL"@en ;
+    owl:imports <http://rds.posccaesar.org/ontology/lis14/ont/core> ;
+    rdfs:comment """
+The required future valve is represented as lis:Specified. Supplier X's candidate
+is lis:Actual and implements the specified valve for analytical evaluation.
+A lis:InformationObject about the specified valve is also a SHACL NodeShape and
+validates the candidate. No compliance/non-compliance result is asserted in the data.
+"""@en .
+
+#################################################################
+# Domain classes
+#################################################################
+
+ex:Valve
+    a owl:Class ;
+    rdfs:label "valve"@en ;
+    rdfs:subClassOf lis:PhysicalArtefact .
+
+ex:ValveSeat
+    a owl:Class ;
+    rdfs:label "valve seat"@en ;
+    rdfs:subClassOf lis:PhysicalArtefact .
+
+ex:PTFEValveSeat
+    a owl:Class ;
+    rdfs:label "PTFE valve seat"@en ;
+    rdfs:subClassOf ex:ValveSeat .
+
+ex:FullBoreValve
+    a owl:Class ;
+    rdfs:label "full-bore valve"@en ;
+    rdfs:subClassOf ex:Valve ;
+    owl:disjointWith ex:NarrowBoreValve .
+
+ex:NarrowBoreValve
+    a owl:Class ;
+    rdfs:label "narrow-bore valve"@en ;
+    rdfs:subClassOf ex:Valve .
+
+#################################################################
+# LIS 14 specified engineering objects
+#################################################################
+
+ex:SpecifiedValve001
+    a owl:NamedIndividual,
+      lis:Specified,
+      ex:FullBoreValve ;
+    rdfs:label "specified valve 001"@en ;
+    lis:hasAssembledPart ex:SpecifiedValveSeat001 .
+
+ex:SpecifiedValveSeat001
+    a owl:NamedIndividual,
+      lis:Specified,
+      ex:PTFEValveSeat ;
+    rdfs:label "specified PTFE valve seat 001"@en .
+
+#################################################################
+# Supplier X candidate
+#
+# lis:implements explicitly supports analytical/design-case
+# association without implying physical installation.
+#################################################################
+
+ex:SupplierXValve001
+    a owl:NamedIndividual,
+      lis:Actual,
+      ex:NarrowBoreValve ;
+    rdfs:label "Supplier X candidate valve 001"@en ;
+    lis:implements ex:SpecifiedValve001 ;
+    lis:hasAssembledPart ex:SupplierXValveSeat001 .
+
+ex:SupplierXValveSeat001
+    a owl:NamedIndividual,
+      lis:Actual,
+      ex:PTFEValveSeat ;
+    rdfs:label "Supplier X candidate PTFE valve seat 001"@en ;
+    lis:implements ex:SpecifiedValveSeat001 .
+
+ex:SupplierXBid
+    a owl:NamedIndividual,
+      lis:InformationObject ;
+    rdfs:label "Supplier X bid"@en ;
+    lis:isAbout ex:SupplierXValve001 .
+
+#################################################################
+# Executable requirement specification
+#
+# LIS 14 has no dedicated RequirementSpecification class here.
+# The requirement document is an InformationObject about the
+# specified valve and is simultaneously a SHACL NodeShape.
+#################################################################
+
+ex:ValveRequirementSpecification
+    a owl:NamedIndividual,
+      lis:InformationObject,
+      sh:NodeShape ;
+    rdfs:label "valve requirement specification"@en ;
+    lis:isAbout ex:SpecifiedValve001 ;
+    sh:targetNode ex:SupplierXValve001 ;
+
+    # Requirement 1: full bore.
+    sh:class ex:FullBoreValve ;
+    sh:message "FAIL - specified valve is FullBoreValve; Supplier X candidate is not classified as FullBoreValve."@en ;
+
+    # Requirement 2: at least one assembled PTFE valve seat.
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path lis:hasAssembledPart ;
+        sh:qualifiedValueShape [
+            sh:class ex:PTFEValveSeat
+        ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "FAIL - specified valve requires at least one PTFE valve seat."@en
+    ] .
+
+#################################################################
+# Important:
+# There are NO new ex: object properties in this model.
+# Domain relations use only imported LIS 14 object properties:
+# lis:isAbout, lis:implements and lis:hasAssembledPart.
+#################################################################

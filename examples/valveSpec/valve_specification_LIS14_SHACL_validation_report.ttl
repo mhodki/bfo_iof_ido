@@ -1,0 +1,15 @@
+@prefix ex: <https://example.org/valve-lis14-shacl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ValidationReport a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result ex:ValidationResult1 .
+
+ex:ValidationResult1 a sh:ValidationResult ;
+    sh:focusNode ex:SupplierXValve001 ;
+    sh:resultMessage "FAIL - candidate does not satisfy the FullBoreValve requirement."@en ;
+    sh:resultSeverity sh:Violation ;
+    sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+    sh:sourceShape ex:ValveRequirementSpecification .
+

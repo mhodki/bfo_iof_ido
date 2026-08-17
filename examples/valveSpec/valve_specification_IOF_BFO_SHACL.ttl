@@ -1,0 +1,134 @@
+@prefix ex: <https://example.org/valve-iof-bfo-shacl#> .
+@prefix iof: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix bfo: <http://purl.obolibrary.org/obo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/valve-iof-bfo-shacl>
+    a owl:Ontology ;
+    rdfs:label "Valve specification and Supplier X bid - IOF Core + BFO Core + SHACL"@en ;
+    owl:imports
+        <http://purl.obolibrary.org/obo/bfo.owl> ,
+        <https://spec.industrialontologies.org/ontology/core/Core/> ;
+    rdfs:comment """
+The required future plant valve is not asserted as an existing material individual.
+The engineering requirements are represented by an IOF RequirementSpecification
+that is also a SHACL NodeShape. Supplier X's candidate valve is validated against
+that specification. No compliance or non-compliance status is asserted in the data.
+"""@en .
+
+#################################################################
+# Domain classes
+#################################################################
+
+ex:Valve
+    a owl:Class ;
+    rdfs:label "valve"@en ;
+    rdfs:subClassOf iof:MaterialArtifact .
+
+ex:ValveSeat
+    a owl:Class ;
+    rdfs:label "valve seat"@en ;
+    rdfs:subClassOf iof:MaterialArtifact .
+
+ex:PTFEValveSeat
+    a owl:Class ;
+    rdfs:label "PTFE valve seat"@en ;
+    rdfs:subClassOf ex:ValveSeat .
+
+ex:FullBoreValve
+    a owl:Class ;
+    rdfs:label "full-bore valve"@en ;
+    rdfs:subClassOf ex:Valve ;
+    owl:disjointWith ex:NarrowBoreValve .
+
+ex:NarrowBoreValve
+    a owl:Class ;
+    rdfs:label "narrow-bore valve"@en ;
+    rdfs:subClassOf ex:Valve .
+
+#################################################################
+# Required design
+#
+# This is a class describing any valve that would satisfy the
+# required physical design. No individual future plant valve is
+# created.
+#################################################################
+
+ex:RequiredValveDesign
+    a owl:Class ;
+    rdfs:label "required valve design"@en ;
+    rdfs:subClassOf
+        ex:FullBoreValve ,
+        [
+            a owl:Restriction ;
+            owl:onProperty iof:hasComponentPartAtAllTimes ;
+            owl:someValuesFrom ex:PTFEValveSeat
+        ] .
+
+#################################################################
+# IOF requirement information
+#################################################################
+
+ex:ValveObjectiveSpecification
+    a owl:NamedIndividual, iof:ObjectiveSpecification ;
+    rdfs:label "objective specification for the required valve"@en ;
+    rdfs:comment "Objective: procure a valve conforming to the required valve design."@en .
+
+# The requirement specification is also the executable SHACL shape.
+ex:ValveRequirementSpecification
+    a owl:NamedIndividual,
+      iof:RequirementSpecification,
+      sh:NodeShape ;
+    rdfs:label "valve requirement specification"@en ;
+    iof:isAbout ex:ValveObjectiveSpecification ;
+    sh:targetNode ex:SupplierXCandidateValve001 ;
+
+    # Requirement 1: the candidate must be explicitly/classifiably FullBoreValve.
+    sh:class ex:FullBoreValve ;
+    sh:message "FAIL - required: FullBoreValve; Supplier X candidate is not classified as FullBoreValve."@en ;
+
+    # Requirement 2: at least one component valve seat must be PTFE.
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iof:hasComponentPartAtAllTimes ;
+        sh:qualifiedValueShape [
+            sh:class ex:PTFEValveSeat
+        ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "FAIL - required: at least one PTFE valve seat."@en
+    ] .
+
+#################################################################
+# Supplier X bid and candidate
+#
+# The candidate is a supplier object used for evaluation; it is
+# not asserted to be the as-yet-unbuilt plant's installed valve.
+#################################################################
+
+ex:SupplierXBidSpecification
+    a owl:NamedIndividual, iof:DesignSpecification ;
+    rdfs:label "Supplier X bid specification"@en ;
+    iof:isAbout ex:SupplierXCandidateValve001 ;
+    rdfs:comment "Supplier X offers a narrow-bore valve with a PTFE valve seat."@en .
+
+ex:SupplierXCandidateValve001
+    a owl:NamedIndividual,
+      ex:NarrowBoreValve ;
+    rdfs:label "Supplier X candidate valve 001"@en ;
+    iof:hasComponentPartAtAllTimes ex:SupplierXCandidateValveSeat001 .
+
+ex:SupplierXCandidateValveSeat001
+    a owl:NamedIndividual,
+      ex:PTFEValveSeat ;
+    rdfs:label "Supplier X candidate PTFE valve seat 001"@en .
+
+#################################################################
+# Important:
+# There are NO new ex: object properties in this model.
+# All domain relations use imported IOF/BFO object properties.
+# SHACL vocabulary properties are validation vocabulary, not new
+# domain ontology object properties.
+#################################################################

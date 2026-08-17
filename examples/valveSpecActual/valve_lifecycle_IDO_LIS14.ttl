@@ -1,0 +1,223 @@
+@prefix ex: <https://example.org/valve-lifecycle-ido#> .
+@prefix lis: <http://rds.posccaesar.org/ontology/lis14/rdl/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/valve-lifecycle-ido>
+    a owl:Ontology ;
+    rdfs:label "Valve lifecycle example - IDO/LIS14"@en ;
+    owl:imports <http://rds.posccaesar.org/ontology/lis14/ont/core> ;
+    rdfs:comment """
+Example showing a specified plant valve and actual physical valves that implement
+that specified engineering object through procurement, installation and replacement.
+The same physical valve individual is retained through purchase and installation.
+"""@en .
+
+#################################################################
+# Classes
+#################################################################
+
+ex:Valve
+    a owl:Class ;
+    rdfs:label "valve"@en ;
+    rdfs:subClassOf lis:PhysicalArtefact .
+
+ex:ValveSeat
+    a owl:Class ;
+    rdfs:label "valve seat"@en ;
+    rdfs:subClassOf lis:PhysicalArtefact .
+
+ex:PTFEValveSeat
+    a owl:Class ;
+    rdfs:label "PTFE valve seat"@en ;
+    rdfs:subClassOf ex:ValveSeat .
+
+ex:FullBoreValve
+    a owl:Class ;
+    rdfs:label "full-bore valve"@en ;
+    rdfs:subClassOf ex:Valve .
+
+ex:NarrowBoreValve
+    a owl:Class ;
+    rdfs:label "narrow-bore valve"@en ;
+    rdfs:subClassOf ex:Valve ;
+    owl:disjointWith ex:FullBoreValve .
+
+ex:Plant
+    a owl:Class ;
+    rdfs:label "plant"@en ;
+    rdfs:subClassOf lis:PhysicalArtefact .
+
+ex:ValvePurchaseActivity
+    a owl:Class ;
+    rdfs:label "valve purchase activity"@en ;
+    rdfs:subClassOf lis:Activity .
+
+ex:ValveInstallationActivity
+    a owl:Class ;
+    rdfs:label "valve installation activity"@en ;
+    rdfs:subClassOf lis:Activity .
+
+ex:ValveRemovalActivity
+    a owl:Class ;
+    rdfs:label "valve removal activity"@en ;
+    rdfs:subClassOf lis:Activity .
+
+#################################################################
+# Specialised object properties
+#
+# All are subproperties of lis:hasParticipant.
+# lis:hasParticipant has domain lis:Activity and range lis:Object.
+#################################################################
+
+ex:hasSellerParticipant
+    a owl:ObjectProperty ;
+    rdfs:label "has seller participant"@en ;
+    rdfs:subPropertyOf lis:hasParticipant ;
+    rdfs:domain ex:ValvePurchaseActivity ;
+    rdfs:range lis:Organization .
+
+ex:hasPurchasedValve
+    a owl:ObjectProperty ;
+    rdfs:label "has purchased valve"@en ;
+    rdfs:subPropertyOf lis:hasParticipant ;
+    rdfs:domain ex:ValvePurchaseActivity ;
+    rdfs:range ex:Valve .
+
+ex:hasInstallationPlant
+    a owl:ObjectProperty ;
+    rdfs:label "has installation plant"@en ;
+    rdfs:subPropertyOf lis:hasParticipant ;
+    rdfs:domain ex:ValveInstallationActivity ;
+    rdfs:range ex:Plant .
+
+ex:hasInstalledValve
+    a owl:ObjectProperty ;
+    rdfs:label "has installed valve"@en ;
+    rdfs:subPropertyOf lis:hasParticipant ;
+    rdfs:domain ex:ValveInstallationActivity ;
+    rdfs:range ex:Valve .
+
+ex:hasRemovalPlant
+    a owl:ObjectProperty ;
+    rdfs:label "has removal plant"@en ;
+    rdfs:subPropertyOf lis:hasParticipant ;
+    rdfs:domain ex:ValveRemovalActivity ;
+    rdfs:range ex:Plant .
+
+ex:hasRemovedValve
+    a owl:ObjectProperty ;
+    rdfs:label "has removed valve"@en ;
+    rdfs:subPropertyOf lis:hasParticipant ;
+    rdfs:domain ex:ValveRemovalActivity ;
+    rdfs:range ex:Valve .
+
+#################################################################
+# Stable specified engineering object
+#################################################################
+
+ex:SpecifiedValve001
+    a owl:NamedIndividual,
+      lis:Specified,
+      ex:FullBoreValve ;
+    rdfs:label "specified valve 001"@en ;
+    lis:hasAssembledPart ex:SpecifiedValveSeat001 .
+
+ex:SpecifiedValveSeat001
+    a owl:NamedIndividual,
+      lis:Specified,
+      ex:PTFEValveSeat ;
+    rdfs:label "specified PTFE valve seat 001"@en .
+
+#################################################################
+# Supplier X valve - actual physical individual
+#
+# This is the same individual when offered, purchased and installed.
+#################################################################
+
+ex:SupplierXValve001
+    a owl:NamedIndividual,
+      lis:Actual,
+      ex:NarrowBoreValve ;
+    rdfs:label "Supplier X valve 001"@en ;
+    lis:implements ex:SpecifiedValve001 ;
+    lis:hasAssembledPart ex:SupplierXValveSeat001 ;
+    lis:participantIn ex:ValvePurchase001,
+                      ex:ValveInstallation001,
+                      ex:ValveRemoval001 .
+
+ex:SupplierXValveSeat001
+    a owl:NamedIndividual,
+      lis:Actual,
+      ex:PTFEValveSeat ;
+    rdfs:label "Supplier X PTFE valve seat 001"@en ;
+    lis:implements ex:SpecifiedValveSeat001 .
+
+#################################################################
+# Plant and supplier
+#################################################################
+
+ex:SupplierX
+    a owl:NamedIndividual, lis:Organization ;
+    rdfs:label "Supplier X"@en .
+
+ex:Plant001
+    a owl:NamedIndividual, lis:Actual, ex:Plant ;
+    rdfs:label "Plant 001"@en .
+
+#################################################################
+# Purchase and first installation
+#################################################################
+
+ex:ValvePurchase001
+    a owl:NamedIndividual, ex:ValvePurchaseActivity ;
+    rdfs:label "purchase of Supplier X valve 001"@en ;
+    ex:hasSellerParticipant ex:SupplierX ;
+    ex:hasPurchasedValve ex:SupplierXValve001 ;
+    lis:before ex:ValveInstallation001 .
+
+ex:ValveInstallation001
+    a owl:NamedIndividual, ex:ValveInstallationActivity ;
+    rdfs:label "installation of Supplier X valve 001"@en ;
+    ex:hasInstallationPlant ex:Plant001 ;
+    ex:hasInstalledValve ex:SupplierXValve001 ;
+    lis:before ex:ValveRemoval001 .
+
+#################################################################
+# Later removal
+#################################################################
+
+ex:ValveRemoval001
+    a owl:NamedIndividual, ex:ValveRemovalActivity ;
+    rdfs:label "removal of Supplier X valve 001"@en ;
+    ex:hasRemovalPlant ex:Plant001 ;
+    ex:hasRemovedValve ex:SupplierXValve001 ;
+    lis:before ex:ValveInstallation002 .
+
+#################################################################
+# Replacement valve
+#
+# A new physical valve can implement the SAME SpecifiedValve001.
+#################################################################
+
+ex:ReplacementValve002
+    a owl:NamedIndividual,
+      lis:Actual,
+      ex:FullBoreValve ;
+    rdfs:label "replacement valve 002"@en ;
+    lis:implements ex:SpecifiedValve001 ;
+    lis:hasAssembledPart ex:ReplacementValveSeat002 ;
+    lis:participantIn ex:ValveInstallation002 .
+
+ex:ReplacementValveSeat002
+    a owl:NamedIndividual,
+      lis:Actual,
+      ex:PTFEValveSeat ;
+    rdfs:label "replacement PTFE valve seat 002"@en ;
+    lis:implements ex:SpecifiedValveSeat001 .
+
+ex:ValveInstallation002
+    a owl:NamedIndividual, ex:ValveInstallationActivity ;
+    rdfs:label "installation of replacement valve 002"@en ;
+    ex:hasInstallationPlant ex:Plant001 ;
+    ex:hasInstalledValve ex:ReplacementValve002 .

@@ -1,0 +1,96 @@
+{
+  "tabs": [
+    {
+      "id": "c9f83311-98a1-4d39-8ea1-11098dea83af",
+      "name": "BFO dependent",
+      "ttlContent": "@prefix : <http://purl.obolibrary.org/obo/bfo#> .\n@prefix dc: <http://purl.org/dc/terms/> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix xml: <http://www.w3.org/XML/1998/namespace> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix dc11: <http://purl.org/dc/elements/1.1/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@base <http://purl.obolibrary.org/obo/bfo> .\n\n###  http://purl.obolibrary.org/obo/BFO_0000016\n<http://purl.obolibrary.org/obo/BFO_0000016> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000017> ;\n                                             owl:disjointWith <http://purl.obolibrary.org/obo/BFO_0000023> ;\n                                             dc11:identifier \"062-BFO\" ;\n                                             rdfs:label \"disposition\"@en ;\n                                             skos:altLabel \"internally-grounded realizable entity\"@en ;\n                                             skos:definition \"(Elucidation) A disposition b is a realizable entity such that if b ceases to exist then its bearer is physically changed & b's realization occurs when and because this bearer is in some special physical circumstances & this realization occurs in virtue of the bearer's physical make-up\"@en ;\n                                             skos:example \"An atom of element X has the disposition to decay to an atom of element Y; the cell wall is disposed to transport cellular material through endocytosis and exocytosis; certain people have a predisposition to colon cancer; children are innately disposed to categorize objects in certain ways\"@en .\n\n###  http://purl.obolibrary.org/obo/BFO_0000017\n<http://purl.obolibrary.org/obo/BFO_0000017> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000020> ;\n                                             owl:disjointWith <http://purl.obolibrary.org/obo/BFO_0000019> ;\n                                             dc11:identifier \"058-BFO\" ;\n                                             rdfs:label \"realizable entity\"@en ;\n                                             skos:definition \"(Elucidation) A realizable entity is a specifically dependent continuant that inheres in some independent continuant which is not a spatial region & which is of a type some instances of which are realized in processes of a correlated type\"@en ;\n                                             skos:example \"The role of being a doctor; the role of this boundary to delineate where Utah and Colorado meet; the function of your reproductive organs; the disposition of your blood to coagulate; the disposition of this piece of metal to conduct electricity\"@en .\n\n###  http://purl.obolibrary.org/obo/BFO_0000019\n<http://purl.obolibrary.org/obo/BFO_0000019> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000020> ;\n                                             dc11:identifier \"055-BFO\" ;\n                                             rdfs:label \"quality\"@en ;\n                                             skos:definition \"(Elucidation) A quality is a specifically dependent continuant that, in contrast to roles and dispositions, does not require any further process in order to be realized\"@en ;\n                                             skos:example \"The colour of a tomato; the ambient temperature of this portion of air; the length of the circumference of your waist; the shape of your nose; the shape of your nostril; the mass of this piece of gold\"@en .\n\n\n###  http://purl.obolibrary.org/obo/BFO_0000020\n<http://purl.obolibrary.org/obo/BFO_0000020> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000002> ;\n                                             dc11:identifier \"050-BFO\" ;\n                                             rdfs:label \"specifically dependent continuant\"@en ;\n                                             skos:definition \"b is a specifically dependent continuant =Def b is a continuant & there is some independent continuant c which is not a spatial region & which is such that b specifically depends on c\"@en ;\n                                             skos:example \"(with multiple bearers) John's love for Mary; the ownership relation between John and this statue; the relation of authority between John and his subordinates\"@en ,\n                                                          \"(with one bearer) The mass of this tomato; the pink colour of a medium rare piece of grilled filet mignon at its centre; the smell of this portion of mozzarella; the disposition of this fish to decay; the role of being a doctor; the function of this heart to pump blood; the shape of this hole\"@en .\n\n\n###  http://purl.obolibrary.org/obo/BFO_0000023\n<http://purl.obolibrary.org/obo/BFO_0000023> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000017> ;\n                                             dc11:identifier \"061-BFO\" ;\n                                             rdfs:label \"role\"@en ;\n                                             skos:altLabel \"externally-grounded realizable entity\"@en ;\n                                             skos:definition \"(Elucidation) A role b is a realizable entity such that b exists because there is some single bearer that is in some special physical, social, or institutional set of circumstances in which this bearer does not have to be & b is not such that, if it ceases to exist, then the physical make-up of the bearer is thereby changed\"@en ;\n                                             skos:example \"The priest role; the student role; the role of subject in a clinical trial; the role of a stone in marking a property boundary; the role of a boundary to demarcate two neighbouring administrative territories; the role of a building in serving as a military target\"@en .\n\n###  http://purl.obolibrary.org/obo/BFO_0000034\n<http://purl.obolibrary.org/obo/BFO_0000034> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000016> ;\n                                             dc11:identifier \"064-BFO\" ;\n                                             rdfs:label \"function\"@en ;\n                                             skos:definition \"(Elucidation) A function is a disposition that exists in virtue of its bearer's physical make-up & this physical make-up is something the bearer possesses because it came into being either through evolution (in the case of natural biological entities) or through intentional design (in the case of artefacts) in order to realize processes of a certain sort\"@en ;\n                                             skos:example \"The function of a hammer to drive in nails; the function of a heart pacemaker to regulate the beating of a heart through electricity\"@en .\n\n\n\n\n\n\n",
+      "parsedPrefixMap": {
+        "http://purl.obolibrary.org/obo/bfo#": "",
+        "http://purl.org/dc/terms/": "dc",
+        "http://www.w3.org/2002/07/owl#": "owl",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#": "rdf",
+        "http://www.w3.org/XML/1998/namespace": "xml",
+        "http://www.w3.org/2001/XMLSchema#": "xsd",
+        "http://purl.org/dc/elements/1.1/": "dc11",
+        "http://www.w3.org/2000/01/rdf-schema#": "rdfs",
+        "http://www.w3.org/2004/02/skos/core#": "skos"
+      },
+      "settings": {
+        "duplicateExternalNodes": false,
+        "hiddenNamespaces": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+          "http://www.w3.org/2000/01/rdf-schema#",
+          "http://www.w3.org/2002/07/owl#"
+        ],
+        "hiddenEntityTypes": [
+          "blank",
+          "datatype",
+          "dataProperty",
+          "annotationProperty",
+          "instance"
+        ],
+        "hiddenPredicateUris": [
+          "http://www.w3.org/2004/02/skos/core#definition",
+          "http://www.w3.org/2004/02/skos/core#example",
+          "http://www.w3.org/2002/07/owl#disjointWith",
+          "http://www.w3.org/2004/02/skos/core#altLabel",
+          "http://purl.org/dc/elements/1.1/identifier"
+        ],
+        "hiddenInstanceOfUris": [
+          "http://www.w3.org/2002/07/owl#Ontology"
+        ],
+        "nodeNamePredicate": "http://www.w3.org/2000/01/rdf-schema#label"
+      },
+      "locked": true,
+      "camera": {
+        "x": -127.14216291672994,
+        "y": 126.86615291540471,
+        "k": 1.1575187402470373
+      },
+      "nodePositions": [
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000016",
+          "x": 470.3235172800421,
+          "y": 341.38276642624317,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000017",
+          "x": 290.9670647116751,
+          "y": 244.2408376563141,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000020",
+          "x": 416.6535613292872,
+          "y": 133.7027546701408,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000019",
+          "x": 558.4430409244119,
+          "y": 248.94365828950225,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000002",
+          "x": 468.9690238683023,
+          "y": 56.688371996088506,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000023",
+          "x": 297.6247959811827,
+          "y": 342.6479955644572,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000034",
+          "x": 471.18743417851624,
+          "y": 475.2898856897464,
+          "nodeType": "class"
+        }
+      ]
+    }
+  ]
+}

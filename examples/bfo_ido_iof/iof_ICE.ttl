@@ -1,0 +1,133 @@
+@prefix ex:         <https://example.org/> .
+@prefix bfo:        <http://purl.obolibrary.org/obo/> .
+@prefix iof-constr: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix owl:        <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/iof-drawing-example>
+    a owl:Ontology .
+
+#################################################################
+# BFO and IOF classes
+#################################################################
+
+bfo:BFO_0000040
+    a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000004 ;
+    rdfs:label "material entity"@en .
+
+bfo:BFO_0000004
+    a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000002 ;
+    owl:disjointWith bfo:BFO_0000031 ;
+    owl:disjointWith bfo:BFO_0000020 ;
+    rdfs:label "independent continuant"@en .
+
+bfo:BFO_0000002
+    a owl:Class ;
+    rdfs:label "continuant"@en .
+
+bfo:BFO_0000020
+    a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000002 ;
+    rdfs:label "specifically dependent continuant"@en .
+
+bfo:BFO_0000031
+    a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000002 ;
+    rdfs:label "generically dependent continuant"@en .
+
+# BFO concretizes:
+# domain = Process OR Specifically Dependent Continuant
+# range  = Generically Dependent Continuant
+bfo:BFO_0000059
+    a owl:ObjectProperty ;
+    rdfs:domain [
+        a owl:Class ;
+        owl:unionOf (
+            bfo:BFO_0000015
+            bfo:BFO_0000020
+        )
+    ] ;
+    rdfs:range bfo:BFO_0000031 ;
+    rdfs:label "concretizes"@en .
+
+# BFO inheres in:
+# used here to connect the specifically dependent concretization
+# to its physical bearer (the PDF file).
+bfo:BFO_0000197
+    a owl:ObjectProperty ;
+    rdfs:domain bfo:BFO_0000020 ;
+    rdfs:range bfo:BFO_0000004 ;
+    rdfs:label "inheres in"@en .
+
+iof-constr:InformationContentEntity
+    a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000031 ;
+    rdfs:label "Information Content Entity"@en .
+
+#################################################################
+# Example classes
+#################################################################
+
+ex:Pump
+    a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000040 ;
+    rdfs:label "pump"@en .
+
+ex:PDFFile
+    a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000040 ;
+    rdfs:label "PDF file"@en .
+
+# A specifically dependent pattern/arrangement borne by a PDF file.
+# Instances of this class can correctly be subjects of bfo:concretizes.
+ex:PDFConcretization
+    a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000020 ;
+    rdfs:label "PDF concretization"@en .
+
+#################################################################
+# Pump
+#################################################################
+
+ex:Pump101
+    a ex:Pump ;
+    rdfs:label "Pump 101"@en .
+
+#################################################################
+# Information content
+#################################################################
+
+ex:Drawing101
+    a iof-constr:InformationContentEntity ;
+    rdfs:label "Drawing 101"@en ;
+
+    # Drawing101 is about Pump101.
+    iof-constr:isAbout ex:Pump101 .
+
+#################################################################
+# Physical bearer
+#################################################################
+
+ex:Drawing101PDF
+    a ex:PDFFile ;
+    rdfs:label "Drawing 101 PDF"@en .
+
+#################################################################
+# Concretization borne by the PDF
+#################################################################
+
+ex:Drawing101PDFConcretization
+    a ex:PDFConcretization ;
+    rdfs:label "concretization of Drawing 101 in the PDF"@en ;
+
+    # The specifically dependent continuant inheres in the material bearer.
+    # bfo:BFO_0000197 ex:Drawing101PDF ;
+    bfo:inheresIn ex:Drawing101PDF ;
+
+    # Correct use of BFO concretizes:
+    # subject: Specifically Dependent Continuant
+    # object:  Generically Dependent Continuant
+    # bfo:BFO_0000059 ex:Drawing101 .
+    bfo:concretizes ex:Drawing101 .

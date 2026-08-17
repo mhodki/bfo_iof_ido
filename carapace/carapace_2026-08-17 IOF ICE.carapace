@@ -1,0 +1,120 @@
+{
+  "tabs": [
+    {
+      "id": "9f3bb83d-4bf8-4ffc-8d02-92626cd4dc0b",
+      "name": "iof ICE",
+      "ttlContent": "@prefix ex:         <https://example.org/> .\n@prefix bfo:        <http://purl.obolibrary.org/obo/> .\n@prefix iof-constr: <https://spec.industrialontologies.org/ontology/construct/> .\n@prefix owl:        <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .\n\n<https://example.org/iof-drawing-example>\n    a owl:Ontology .\n\n#################################################################\n# BFO and IOF classes\n#################################################################\n\nbfo:BFO_0000040\n    a owl:Class ;\n    rdfs:subClassOf bfo:BFO_0000004 ;\n    rdfs:label \"material entity\"@en .\n\nbfo:BFO_0000004\n    a owl:Class ;\n    rdfs:subClassOf bfo:BFO_0000002 ;\n    owl:disjointWith bfo:BFO_0000031 ;\n    owl:disjointWith bfo:BFO_0000020 ;\n    rdfs:label \"independent continuant\"@en .\n\nbfo:BFO_0000002\n    a owl:Class ;\n    rdfs:label \"continuant\"@en .\n\nbfo:BFO_0000020\n    a owl:Class ;\n    rdfs:subClassOf bfo:BFO_0000002 ;\n    rdfs:label \"specifically dependent continuant\"@en .\n\nbfo:BFO_0000031\n    a owl:Class ;\n    rdfs:subClassOf bfo:BFO_0000002 ;\n    rdfs:label \"generically dependent continuant\"@en .\n\n# BFO concretizes:\n# domain = Process OR Specifically Dependent Continuant\n# range  = Generically Dependent Continuant\nbfo:BFO_0000059\n    a owl:ObjectProperty ;\n    rdfs:domain [\n        a owl:Class ;\n        owl:unionOf (\n            bfo:BFO_0000015\n            bfo:BFO_0000020\n        )\n    ] ;\n    rdfs:range bfo:BFO_0000031 ;\n    rdfs:label \"concretizes\"@en .\n\n# BFO inheres in:\n# used here to connect the specifically dependent concretization\n# to its physical bearer (the PDF file).\nbfo:BFO_0000197\n    a owl:ObjectProperty ;\n    rdfs:domain bfo:BFO_0000020 ;\n    rdfs:range bfo:BFO_0000004 ;\n    rdfs:label \"inheres in\"@en .\n\niof-constr:InformationContentEntity\n    a owl:Class ;\n    rdfs:subClassOf bfo:BFO_0000031 ;\n    rdfs:label \"Information Content Entity\"@en .\n\n#################################################################\n# Example classes\n#################################################################\n\nex:Pump\n    a owl:Class ;\n    rdfs:subClassOf bfo:BFO_0000040 ;\n    rdfs:label \"pump\"@en .\n\nex:PDFFile\n    a owl:Class ;\n    rdfs:subClassOf bfo:BFO_0000040 ;\n    rdfs:label \"PDF file\"@en .\n\n# A specifically dependent pattern/arrangement borne by a PDF file.\n# Instances of this class can correctly be subjects of bfo:concretizes.\nex:PDFConcretization\n    a owl:Class ;\n    rdfs:subClassOf bfo:BFO_0000020 ;\n    rdfs:label \"PDF concretization\"@en .\n\n#################################################################\n# Pump\n#################################################################\n\nex:Pump101\n    a ex:Pump ;\n    rdfs:label \"Pump 101\"@en .\n\n#################################################################\n# Information content\n#################################################################\n\nex:Drawing101\n    a iof-constr:InformationContentEntity ;\n    rdfs:label \"Drawing 101\"@en ;\n\n    # Drawing101 is about Pump101.\n    iof-constr:isAbout ex:Pump101 .\n\n#################################################################\n# Physical bearer\n#################################################################\n\nex:Drawing101PDF\n    a ex:PDFFile ;\n    rdfs:label \"Drawing 101 PDF\"@en .\n\n#################################################################\n# Concretization borne by the PDF\n#################################################################\n\nex:Drawing101PDFConcretization\n    a ex:PDFConcretization ;\n    rdfs:label \"concretization of Drawing 101 in the PDF\"@en ;\n\n    # The specifically dependent continuant inheres in the material bearer.\n    # bfo:BFO_0000197 ex:Drawing101PDF ;\n    bfo:inheresIn ex:Drawing101PDF ;\n\n    # Correct use of BFO concretizes:\n    # subject: Specifically Dependent Continuant\n    # object:  Generically Dependent Continuant\n    # bfo:BFO_0000059 ex:Drawing101 .\n    bfo:concretizes ex:Drawing101 .",
+      "parsedPrefixMap": {
+        "https://example.org/": "ex",
+        "http://purl.obolibrary.org/obo/": "bfo",
+        "https://spec.industrialontologies.org/ontology/construct/": "iof-constr",
+        "http://www.w3.org/2002/07/owl#": "owl",
+        "http://www.w3.org/2000/01/rdf-schema#": "rdfs"
+      },
+      "settings": {
+        "duplicateExternalNodes": false,
+        "hiddenNamespaces": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+          "http://www.w3.org/2000/01/rdf-schema#",
+          "http://www.w3.org/2002/07/owl#"
+        ],
+        "hiddenEntityTypes": [
+          "blank",
+          "literal",
+          "objectProperty"
+        ],
+        "hiddenPredicateUris": [],
+        "hiddenInstanceOfUris": [
+          "http://www.w3.org/2002/07/owl#Ontology"
+        ],
+        "nodeNamePredicate": "http://www.w3.org/2000/01/rdf-schema#label"
+      },
+      "locked": true,
+      "camera": {
+        "x": -217.81364242837645,
+        "y": 98.43608769988018,
+        "k": 1
+      },
+      "nodePositions": [
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000040",
+          "x": 679.1915721158764,
+          "y": 285.18607416535417,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000004",
+          "x": 648.1915721158764,
+          "y": 126.1860741653542,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000002",
+          "x": 487.6915721158764,
+          "y": -19.81392583464583,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000031",
+          "x": 268.94157211587645,
+          "y": 117.68607416535417,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000020",
+          "x": 932.9415721158764,
+          "y": 122.6860741653542,
+          "nodeType": "class"
+        },
+        {
+          "id": "https://spec.industrialontologies.org/ontology/construct/InformationContentEntity",
+          "x": 267.94157211587645,
+          "y": 286.68607416535417,
+          "nodeType": "class"
+        },
+        {
+          "id": "https://example.org/Pump",
+          "x": 587.9415721158764,
+          "y": 410.18607416535417,
+          "nodeType": "class"
+        },
+        {
+          "id": "https://example.org/PDFFile",
+          "x": 770.9415721158764,
+          "y": 409.18607416535417,
+          "nodeType": "class"
+        },
+        {
+          "id": "https://example.org/PDFConcretization",
+          "x": 959.1915721158764,
+          "y": 406.18607416535417,
+          "nodeType": "class"
+        },
+        {
+          "id": "https://example.org/Pump101",
+          "x": 597.6915721158764,
+          "y": 530.1860741653542,
+          "nodeType": "instance"
+        },
+        {
+          "id": "https://example.org/Drawing101",
+          "x": 315.69157211587645,
+          "y": 526.1860741653542,
+          "nodeType": "instance"
+        },
+        {
+          "id": "https://example.org/Drawing101PDF",
+          "x": 755.6915721158764,
+          "y": 503.18607416535417,
+          "nodeType": "instance"
+        },
+        {
+          "id": "https://example.org/Drawing101PDFConcretization",
+          "x": 760.9415721158764,
+          "y": 639.6860741653542,
+          "nodeType": "instance"
+        }
+      ]
+    }
+  ]
+}

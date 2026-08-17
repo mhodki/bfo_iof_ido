@@ -1,0 +1,70 @@
+@prefix ex:   <https://example.org/> .
+@prefix lis:  <http://rds.posccaesar.org/ontology/lis14/rdl/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/ido-drawing-example>
+    a owl:Ontology .
+
+#################################################################
+# IOF Classes
+#################################################################
+
+lis:PhysicalObject 
+    a owl:Class ;
+    rdfs:subClassOf lis:Object ;
+    rdfs:label "PhysicalObject"@en .
+
+lis:InformationObject 
+    a owl:Class ;
+    rdfs:subClassOf lis:Object ;
+    owl:disjointWith lis:PhysicalObject ;
+    rdfs:label "InformationObject"@en .
+
+
+#################################################################
+# Example classes
+#################################################################
+
+ex:Pump
+    a owl:Class ;
+    rdfs:subClassOf lis:PhysicalObject ;
+    rdfs:label "pump"@en .
+
+ex:PDFFile
+    a owl:Class ;
+    rdfs:subClassOf lis:PhysicalObject ;
+    rdfs:label "PDF file"@en .
+
+
+#################################################################
+# Pump
+#################################################################
+
+ex:Pump101
+    a ex:Pump ;
+    rdfs:label "Pump 101"@en .
+
+
+#################################################################
+# Information object
+#################################################################
+
+ex:Drawing101
+    a lis:InformationObject ;
+    rdfs:label "Drawing 101"@en ;
+
+    # Drawing101 describes/is about Pump101
+    lis:isAbout ex:Pump101 .
+
+
+#################################################################
+# Concrete bearer
+#################################################################
+
+ex:Drawing101PDF
+    a ex:PDFFile ;
+    rdfs:label "Drawing 101 PDF"@en ;
+
+    # This PDF concretizes the InformationObject Drawing101
+    lis:concretizes ex:Drawing101 .

@@ -1,0 +1,135 @@
+{
+  "tabs": [
+    {
+      "id": "15bf054a-82ae-4661-b50f-2931033adf23",
+      "name": "bfo top",
+      "ttlContent": "@prefix : <http://purl.obolibrary.org/obo/bfo#> .\n@prefix dc: <http://purl.org/dc/terms/> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix xml: <http://www.w3.org/XML/1998/namespace> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix dc11: <http://purl.org/dc/elements/1.1/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@base <http://purl.obolibrary.org/obo/bfo> .\n\n#################################################################\n#    Classes\n#################################################################\n\n###  http://purl.obolibrary.org/obo/BFO_0000001\n<http://purl.obolibrary.org/obo/BFO_0000001> rdf:type owl:Class ;\n                                             dc11:identifier \"001-BFO\" ;\n                                             rdfs:label \"entity\"@en ;\n                                             skos:definition \"(Elucidation) An entity is anything that exists or has existed or will exist\"@en ;\n                                             skos:example \"Julius Caesar; the Second World War; your body mass index; Verdi's Requiem\"@en .\n\n\n###  http://purl.obolibrary.org/obo/BFO_0000002\n<http://purl.obolibrary.org/obo/BFO_0000002> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000001> ,\n                                                             [ rdf:type owl:Restriction ;\n                                                               owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000176> ;\n                                                               owl:allValuesFrom <http://purl.obolibrary.org/obo/BFO_0000002>\n                                                             ] ;\n                                             owl:disjointWith <http://purl.obolibrary.org/obo/BFO_0000003> ;\n                                             dc11:identifier \"008-BFO\" ;\n                                             rdfs:label \"continuant\"@en ;\n                                             skos:definition \"(Elucidation) A continuant is an entity that persists, endures, or continues to exist through time while maintaining its identity\"@en ;\n                                             skos:example \"A human being; a tennis ball; a cave; a region of space; someone's temperature\"@en .\n\n\n###  http://purl.obolibrary.org/obo/BFO_0000003\n<http://purl.obolibrary.org/obo/BFO_0000003> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000001> ;\n                                             dc11:identifier \"077-BFO\" ;\n                                             rdfs:label \"occurrent\"@en ;\n                                             skos:definition \"(Elucidation) An occurrent is an entity that unfolds itself in time or it is the start or end of such an entity or it is a temporal or spatiotemporal region\"@en ;\n                                             skos:example \"As for process, history, process boundary, spatiotemporal region, zero-dimensional temporal region, one-dimensional temporal region, temporal interval, temporal instant.\"@en .\n\n\n###  http://purl.obolibrary.org/obo/BFO_0000004\n<http://purl.obolibrary.org/obo/BFO_0000004> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000002> ,\n                                                             [ rdf:type owl:Restriction ;\n                                                               owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000176> ;\n                                                               owl:allValuesFrom <http://purl.obolibrary.org/obo/BFO_0000004>\n                                                             ] ;\n                                             dc11:identifier \"017-BFO\" ;\n                                             rdfs:label \"independent continuant\"@en ;\n                                             skos:definition \"b is an independent continuant =Def b is a continuant & there is no c such that b specifically depends on c or b generically depends on c\"@en ;\n                                             skos:example \"An atom; a molecule; an organism; a heart; a chair; the bottom right portion of a human torso; a leg; the interior of your mouth; a spatial region; an orchestra\"@en .\n\n\n\n\n###  http://purl.obolibrary.org/obo/BFO_0000008\n<http://purl.obolibrary.org/obo/BFO_0000008> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000003> ,\n                                                             [ rdf:type owl:Restriction ;\n                                                               owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000132> ;\n                                                               owl:allValuesFrom <http://purl.obolibrary.org/obo/BFO_0000008>\n                                                             ] ,\n                                                             [ rdf:type owl:Restriction ;\n                                                               owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000139> ;\n                                                               owl:allValuesFrom <http://purl.obolibrary.org/obo/BFO_0000008>\n                                                             ] ;\n                                             dc11:identifier \"100-BFO\" ;\n                                             rdfs:label \"temporal region\"@en ;\n                                             skos:definition \"(Elucidation) A temporal region is an occurrent over which processes can unfold\"@en ;\n                                             skos:example \"As for zero-dimensional temporal region and one-dimensional temporal region\"@en .\n\n\n\n###  http://purl.obolibrary.org/obo/BFO_0000011\n<http://purl.obolibrary.org/obo/BFO_0000011> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000003> ,\n                                                             [ rdf:type owl:Restriction ;\n                                                               owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000132> ;\n                                                               owl:allValuesFrom <http://purl.obolibrary.org/obo/BFO_0000011>\n                                                             ] ,\n                                                             [ rdf:type owl:Restriction ;\n                                                               owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000139> ;\n                                                               owl:allValuesFrom <http://purl.obolibrary.org/obo/BFO_0000011>\n                                                             ] ;\n                                             dc11:identifier \"095-BFO\" ;\n                                             rdfs:label \"spatiotemporal region\"@en ;\n                                             skos:definition \"(Elucidation) A spatiotemporal region is an occurrent that is an occurrent part of spacetime\"@en ;\n                                             skos:example \"The spatiotemporal region occupied by the development of a cancer tumour; the spatiotemporal region occupied by an orbiting satellite\"@en ;\n                                             skos:scopeNote \"'Spacetime' here refers to the maximal instance of the universal spatiotemporal region.\"@en .\n\n\n###  http://purl.obolibrary.org/obo/BFO_0000015\n<http://purl.obolibrary.org/obo/BFO_0000015> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000003> ,\n                                                             [ rdf:type owl:Restriction ;\n                                                               owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000117> ;\n                                                               owl:allValuesFrom [ rdf:type owl:Class ;\n                                                                                   owl:unionOf ( <http://purl.obolibrary.org/obo/BFO_0000015>\n                                                                                                 <http://purl.obolibrary.org/obo/BFO_0000035>\n                                                                                               )\n                                                                                 ]\n                                                             ] ,\n                                                             [ rdf:type owl:Restriction ;\n                                                               owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000132> ;\n                                                               owl:allValuesFrom <http://purl.obolibrary.org/obo/BFO_0000015>\n                                                             ] ,\n                                                             [ rdf:type owl:Restriction ;\n                                                               owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000139> ;\n                                                               owl:allValuesFrom <http://purl.obolibrary.org/obo/BFO_0000015>\n                                                             ] ;\n                                             dc11:identifier \"083-BFO\" ;\n                                             rdfs:label \"process\"@en ;\n                                             skos:altLabel \"event\"@en ;\n                                             skos:definition \"(Elucidation) p is a process means p is an occurrent that has some temporal proper part and for some time t, p has some material entity as participant\"@en ;\n                                             skos:example \"An act of selling; the life of an organism; a process of sleeping; a process of cell-division; a beating of the heart; a process of meiosis; the taxiing of an aircraft; the programming of a computer\"@en .\n\n\n\n\n###  http://purl.obolibrary.org/obo/BFO_0000017\n<http://purl.obolibrary.org/obo/BFO_0000017> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000020> ;\n                                             owl:disjointWith <http://purl.obolibrary.org/obo/BFO_0000019> ;\n                                             dc11:identifier \"058-BFO\" ;\n                                             rdfs:label \"realizable entity\"@en ;\n                                             skos:definition \"(Elucidation) A realizable entity is a specifically dependent continuant that inheres in some independent continuant which is not a spatial region & which is of a type some instances of which are realized in processes of a correlated type\"@en ;\n                                             skos:example \"The role of being a doctor; the role of this boundary to delineate where Utah and Colorado meet; the function of your reproductive organs; the disposition of your blood to coagulate; the disposition of this piece of metal to conduct electricity\"@en .\n\n\n\n\n###  http://purl.obolibrary.org/obo/BFO_0000019\n<http://purl.obolibrary.org/obo/BFO_0000019> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000020> ;\n                                             dc11:identifier \"055-BFO\" ;\n                                             rdfs:label \"quality\"@en ;\n                                             skos:definition \"(Elucidation) A quality is a specifically dependent continuant that, in contrast to roles and dispositions, does not require any further process in order to be realized\"@en ;\n                                             skos:example \"The colour of a tomato; the ambient temperature of this portion of air; the length of the circumference of your waist; the shape of your nose; the shape of your nostril; the mass of this piece of gold\"@en .\n\n\n###  http://purl.obolibrary.org/obo/BFO_0000020\n<http://purl.obolibrary.org/obo/BFO_0000020> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000002> ;\n                                             dc11:identifier \"050-BFO\" ;\n                                             rdfs:label \"specifically dependent continuant\"@en ;\n                                             skos:definition \"b is a specifically dependent continuant =Def b is a continuant & there is some independent continuant c which is not a spatial region & which is such that b specifically depends on c\"@en ;\n                                             skos:example \"(with multiple bearers) John's love for Mary; the ownership relation between John and this statue; the relation of authority between John and his subordinates\"@en ,\n                                                          \"(with one bearer) The mass of this tomato; the pink colour of a medium rare piece of grilled filet mignon at its centre; the smell of this portion of mozzarella; the disposition of this fish to decay; the role of being a doctor; the function of this heart to pump blood; the shape of this hole\"@en .\n\n\n\n\n\n\n###  http://purl.obolibrary.org/obo/BFO_0000031\n<http://purl.obolibrary.org/obo/BFO_0000031> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000002> ;\n                                             dc11:identifier \"074-BFO\" ;\n                                             rdfs:label \"generically dependent continuant\"@en ;\n                                             skos:altLabel \"g-dependent continuant\"@en ;\n                                             skos:definition \"(Elucidation) A generically dependent continuant is an entity that exists in virtue of the fact that there is at least one of what may be multiple copies which is the content or the pattern that multiple copies would share\"@en ;\n                                             skos:example \"The pdf file on your laptop; the pdf file that is a copy thereof on my laptop; the sequence of this protein molecule; the sequence that is a copy thereof in that protein molecule; the content that is shared by a string of dots and dashes written on a page and the transmitted Morse code signal; the content of a sentence; an engineering blueprint\"@en .\n\n\n\n\n###  http://purl.obolibrary.org/obo/BFO_0000035\n<http://purl.obolibrary.org/obo/BFO_0000035> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000003> ,\n                                                             [ rdf:type owl:Restriction ;\n                                                               owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000117> ;\n                                                               owl:allValuesFrom <http://purl.obolibrary.org/obo/BFO_0000035>\n                                                             ] ,\n                                                             [ rdf:type owl:Restriction ;\n                                                               owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000121> ;\n                                                               owl:allValuesFrom <http://purl.obolibrary.org/obo/BFO_0000035>\n                                                             ] ,\n                                                             [ rdf:type owl:Restriction ;\n                                                               owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000132> ;\n                                                               owl:allValuesFrom [ rdf:type owl:Class ;\n                                                                                   owl:unionOf ( <http://purl.obolibrary.org/obo/BFO_0000015>\n                                                                                                 <http://purl.obolibrary.org/obo/BFO_0000035>\n                                                                                               )\n                                                                                 ]\n                                                             ] ,\n                                                             [ rdf:type owl:Restriction ;\n                                                               owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000139> ;\n                                                               owl:allValuesFrom [ rdf:type owl:Class ;\n                                                                                   owl:unionOf ( <http://purl.obolibrary.org/obo/BFO_0000015>\n                                                                                                 <http://purl.obolibrary.org/obo/BFO_0000035>\n                                                                                               )\n                                                                                 ]\n                                                             ] ;\n                                             dc11:identifier \"084-BFO\" ;\n                                             rdfs:label \"process boundary\"@en ;\n                                             skos:definition \"p is a process boundary =Def p is a temporal part of a process & p has no proper temporal parts\"@en ;\n                                             skos:example \"The boundary between the 2nd and 3rd year of your life\"@en .\n\n\n\n\n\n###  http://purl.obolibrary.org/obo/BFO_0000040\n<http://purl.obolibrary.org/obo/BFO_0000040> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000004> ,\n                                                             [ rdf:type owl:Restriction ;\n                                                               owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000176> ;\n                                                               owl:allValuesFrom <http://purl.obolibrary.org/obo/BFO_0000040>\n                                                             ] ,\n                                                             [ rdf:type owl:Restriction ;\n                                                               owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000178> ;\n                                                               owl:allValuesFrom [ rdf:type owl:Class ;\n                                                                                   owl:unionOf ( <http://purl.obolibrary.org/obo/BFO_0000029>\n                                                                                                 <http://purl.obolibrary.org/obo/BFO_0000040>\n                                                                                                 <http://purl.obolibrary.org/obo/BFO_0000140>\n                                                                                               )\n                                                                                 ]\n                                                             ] ;\n                                             owl:disjointWith <http://purl.obolibrary.org/obo/BFO_0000141> ;\n                                             dc11:identifier \"019-BFO\" ;\n                                             rdfs:label \"material entity\"@en ;\n                                             skos:definition \"(Elucidation) A material entity is an independent continuant that at all times at which it exists has some portion of matter as continuant part\"@en ;\n                                             skos:example \"A human being; the undetached arm of a human being; an aggregate of human beings\"@en .\n\n\n\n\n\n###  http://purl.obolibrary.org/obo/BFO_0000141\n<http://purl.obolibrary.org/obo/BFO_0000141> rdf:type owl:Class ;\n                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000004> ;\n                                             dc11:identifier \"028-BFO\" ;\n                                             rdfs:label \"immaterial entity\"@en ;\n                                             skos:definition \"b is an immaterial entity =Def b is an independent continuant which is such that there is no time t when it has a material entity as continuant part\"@en ;\n                                             skos:example \"As for fiat point, fiat line, fiat surface, site\"@en .\n\n\n\n\n#################################################################\n#    General axioms\n#################################################################\n\n[ rdf:type owl:AllDisjointClasses ;\n  owl:members ( <http://purl.obolibrary.org/obo/BFO_0000004>\n                <http://purl.obolibrary.org/obo/BFO_0000020>\n                <http://purl.obolibrary.org/obo/BFO_0000031>\n              )\n] .\n\n\n[ rdf:type owl:AllDisjointClasses ;\n  owl:members ( <http://purl.obolibrary.org/obo/BFO_0000006>\n                <http://purl.obolibrary.org/obo/BFO_0000029>\n                <http://purl.obolibrary.org/obo/BFO_0000140>\n              )\n] .\n\n\n[ rdf:type owl:AllDisjointClasses ;\n  owl:members ( <http://purl.obolibrary.org/obo/BFO_0000008>\n                <http://purl.obolibrary.org/obo/BFO_0000011>\n                <http://purl.obolibrary.org/obo/BFO_0000015>\n                <http://purl.obolibrary.org/obo/BFO_0000035>\n              )\n] .\n\n\n[ rdf:type owl:AllDisjointClasses ;\n  owl:members ( <http://purl.obolibrary.org/obo/BFO_0000009>\n                <http://purl.obolibrary.org/obo/BFO_0000018>\n                <http://purl.obolibrary.org/obo/BFO_0000026>\n                <http://purl.obolibrary.org/obo/BFO_0000028>\n              )\n] .\n\n\n[ rdf:type owl:AllDisjointClasses ;\n  owl:members ( <http://purl.obolibrary.org/obo/BFO_0000142>\n                <http://purl.obolibrary.org/obo/BFO_0000146>\n                <http://purl.obolibrary.org/obo/BFO_0000147>\n              )\n] .\n",
+      "parsedPrefixMap": {
+        "http://purl.obolibrary.org/obo/bfo#": "",
+        "http://purl.org/dc/terms/": "dc",
+        "http://www.w3.org/2002/07/owl#": "owl",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#": "rdf",
+        "http://www.w3.org/XML/1998/namespace": "xml",
+        "http://www.w3.org/2001/XMLSchema#": "xsd",
+        "http://purl.org/dc/elements/1.1/": "dc11",
+        "http://www.w3.org/2000/01/rdf-schema#": "rdfs",
+        "http://www.w3.org/2004/02/skos/core#": "skos"
+      },
+      "settings": {
+        "duplicateExternalNodes": false,
+        "hiddenNamespaces": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+          "http://www.w3.org/2000/01/rdf-schema#",
+          "http://www.w3.org/2002/07/owl#"
+        ],
+        "hiddenEntityTypes": [
+          "blank",
+          "datatype",
+          "objectProperty",
+          "dataProperty",
+          "instance",
+          "literal"
+        ],
+        "hiddenPredicateUris": [
+          "http://www.w3.org/2002/07/owl#disjointWith"
+        ],
+        "hiddenInstanceOfUris": [
+          "http://www.w3.org/2002/07/owl#Ontology"
+        ],
+        "nodeNamePredicate": "http://www.w3.org/2000/01/rdf-schema#label"
+      },
+      "locked": true,
+      "camera": {
+        "x": 247.35283378332673,
+        "y": 213.61572601735014,
+        "k": 1
+      },
+      "nodePositions": [
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000001",
+          "x": 254.38019844323577,
+          "y": -163.99356415211577,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000002",
+          "x": -7.61980155676423,
+          "y": -100.9935641521158,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000003",
+          "x": 551.3801984432357,
+          "y": -48.993564152115766,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000004",
+          "x": -186.11980155676423,
+          "y": 36.006435847884234,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000008",
+          "x": 755.8801984432357,
+          "y": 38.006435847884234,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000011",
+          "x": 470.3801984432357,
+          "y": 58.00643584788418,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000015",
+          "x": 635.3801984432357,
+          "y": 46.006435847884234,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000017",
+          "x": 338.88019844323577,
+          "y": 179.00643584788423,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000020",
+          "x": 201.52921259932796,
+          "y": 19.366367581211968,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000019",
+          "x": 209.38019844323577,
+          "y": 188.0064358478842,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000031",
+          "x": -10.61980155676423,
+          "y": 28.506435847884234,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000035",
+          "x": 641.8801984432357,
+          "y": 143.00643584788423,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000040",
+          "x": -93.11980155676423,
+          "y": 160.00643584788423,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://purl.obolibrary.org/obo/BFO_0000141",
+          "x": -238.11980155676423,
+          "y": 153.00643584788423,
+          "nodeType": "class"
+        }
+      ]
+    }
+  ]
+}

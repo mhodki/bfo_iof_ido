@@ -1,0 +1,238 @@
+@prefix ex: <https://example.org/valve-lifecycle-iof-bfo#> .
+@prefix iof: <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix bfo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/valve-lifecycle-iof-bfo>
+    a owl:Ontology ;
+    rdfs:label "Valve lifecycle example - BFO/IOF"@en ;
+    owl:imports
+        <http://purl.obolibrary.org/obo/bfo.owl> ,
+        <https://spec.industrialontologies.org/ontology/core/Core/> ;
+    rdfs:comment """
+Example showing the BFO/IOF pattern in which the required design is represented
+through specification information and an OWL class of conforming valves, while
+the supplied, purchased and installed valves are material artefact individuals.
+The same physical valve individual is retained through purchase and installation.
+"""@en .
+
+#################################################################
+# Classes
+#################################################################
+
+ex:Valve
+    a owl:Class ;
+    rdfs:label "valve"@en ;
+    rdfs:subClassOf iof:MaterialArtifact .
+
+ex:ValveSeat
+    a owl:Class ;
+    rdfs:label "valve seat"@en ;
+    rdfs:subClassOf iof:MaterialArtifact .
+
+ex:PTFEValveSeat
+    a owl:Class ;
+    rdfs:label "PTFE valve seat"@en ;
+    rdfs:subClassOf ex:ValveSeat .
+
+ex:FullBoreValve
+    a owl:Class ;
+    rdfs:label "full-bore valve"@en ;
+    rdfs:subClassOf ex:Valve .
+
+ex:NarrowBoreValve
+    a owl:Class ;
+    rdfs:label "narrow-bore valve"@en ;
+    rdfs:subClassOf ex:Valve ;
+    owl:disjointWith ex:FullBoreValve .
+
+ex:Plant
+    a owl:Class ;
+    rdfs:label "plant"@en ;
+    rdfs:subClassOf iof:MaterialArtifact .
+
+ex:ValvePurchaseProcess
+    a owl:Class ;
+    rdfs:label "valve purchase process"@en ;
+    rdfs:subClassOf bfo:BFO_0000015 .
+
+ex:ValveInstallationProcess
+    a owl:Class ;
+    rdfs:label "valve installation process"@en ;
+    rdfs:subClassOf bfo:BFO_0000015 .
+
+ex:ValveRemovalProcess
+    a owl:Class ;
+    rdfs:label "valve removal process"@en ;
+    rdfs:subClassOf bfo:BFO_0000015 .
+
+#################################################################
+# Required design
+#
+# Unlike the IDO model, no lis:Specified-like physical/design
+# individual is introduced. The required design is represented as
+# a class of acceptable physical valves plus an IOF requirement
+# specification information content entity.
+#################################################################
+
+ex:RequiredValveDesign
+    a owl:Class ;
+    rdfs:label "required valve design"@en ;
+    rdfs:subClassOf
+        ex:FullBoreValve ,
+        [
+            a owl:Restriction ;
+            owl:onProperty iof:hasComponentPartAtAllTimes ;
+            owl:someValuesFrom ex:PTFEValveSeat
+        ] .
+
+ex:ValveObjectiveSpecification
+    a owl:NamedIndividual, iof:ObjectiveSpecification ;
+    rdfs:label "objective specification for valve 001"@en ;
+    rdfs:comment "Objective: procure and install a valve conforming to RequiredValveDesign."@en .
+
+ex:ValveRequirementSpecification
+    a owl:NamedIndividual, iof:RequirementSpecification ;
+    rdfs:label "requirement specification for valve 001"@en ;
+    iof:isAbout ex:ValveObjectiveSpecification ;
+    rdfs:comment "The detailed engineering requirement is represented by ex:RequiredValveDesign."@en .
+
+#################################################################
+# Specialised participant properties
+#
+# All local lifecycle properties are subproperties of
+# BFO_0000057 (has participant). The narrowed domains are processes;
+# the narrowed ranges are continuants/material artefacts or organisations.
+#################################################################
+
+ex:hasSellerParticipant
+    a owl:ObjectProperty ;
+    rdfs:label "has seller participant"@en ;
+    rdfs:subPropertyOf bfo:BFO_0000057 ;
+    rdfs:domain ex:ValvePurchaseProcess ;
+    rdfs:range iof:Organization .
+
+ex:hasPurchasedValve
+    a owl:ObjectProperty ;
+    rdfs:label "has purchased valve"@en ;
+    rdfs:subPropertyOf bfo:BFO_0000057 ;
+    rdfs:domain ex:ValvePurchaseProcess ;
+    rdfs:range ex:Valve .
+
+ex:hasInstallationPlant
+    a owl:ObjectProperty ;
+    rdfs:label "has installation plant"@en ;
+    rdfs:subPropertyOf bfo:BFO_0000057 ;
+    rdfs:domain ex:ValveInstallationProcess ;
+    rdfs:range ex:Plant .
+
+ex:hasInstalledValve
+    a owl:ObjectProperty ;
+    rdfs:label "has installed valve"@en ;
+    rdfs:subPropertyOf bfo:BFO_0000057 ;
+    rdfs:domain ex:ValveInstallationProcess ;
+    rdfs:range ex:Valve .
+
+ex:hasRemovalPlant
+    a owl:ObjectProperty ;
+    rdfs:label "has removal plant"@en ;
+    rdfs:subPropertyOf bfo:BFO_0000057 ;
+    rdfs:domain ex:ValveRemovalProcess ;
+    rdfs:range ex:Plant .
+
+ex:hasRemovedValve
+    a owl:ObjectProperty ;
+    rdfs:label "has removed valve"@en ;
+    rdfs:subPropertyOf bfo:BFO_0000057 ;
+    rdfs:domain ex:ValveRemovalProcess ;
+    rdfs:range ex:Valve .
+
+#################################################################
+# Supplier X valve - one material individual through its lifecycle
+#################################################################
+
+ex:SupplierXValve001
+    a owl:NamedIndividual,
+      ex:NarrowBoreValve ;
+    rdfs:label "Supplier X valve 001"@en ;
+    iof:hasComponentPartAtAllTimes ex:SupplierXValveSeat001 ;
+    bfo:BFO_0000056 ex:ValvePurchase001,
+                    ex:ValveInstallation001,
+                    ex:ValveRemoval001 .
+
+ex:SupplierXValveSeat001
+    a owl:NamedIndividual,
+      ex:PTFEValveSeat ;
+    rdfs:label "Supplier X PTFE valve seat 001"@en .
+
+ex:SupplierXBidSpecification
+    a owl:NamedIndividual, iof:DesignSpecification ;
+    rdfs:label "Supplier X bid specification"@en ;
+    iof:isAbout ex:SupplierXValve001 .
+
+#################################################################
+# Plant and supplier
+#################################################################
+
+ex:SupplierX
+    a owl:NamedIndividual, iof:Organization ;
+    rdfs:label "Supplier X"@en .
+
+ex:Plant001
+    a owl:NamedIndividual, ex:Plant ;
+    rdfs:label "Plant 001"@en .
+
+#################################################################
+# Purchase and first installation
+#################################################################
+
+ex:ValvePurchase001
+    a owl:NamedIndividual, ex:ValvePurchaseProcess ;
+    rdfs:label "purchase of Supplier X valve 001"@en ;
+    ex:hasSellerParticipant ex:SupplierX ;
+    ex:hasPurchasedValve ex:SupplierXValve001 ;
+    bfo:BFO_0000063 ex:ValveInstallation001 .
+
+ex:ValveInstallation001
+    a owl:NamedIndividual, ex:ValveInstallationProcess ;
+    rdfs:label "installation of Supplier X valve 001"@en ;
+    ex:hasInstallationPlant ex:Plant001 ;
+    ex:hasInstalledValve ex:SupplierXValve001 ;
+    bfo:BFO_0000063 ex:ValveRemoval001 .
+
+#################################################################
+# Later removal
+#################################################################
+
+ex:ValveRemoval001
+    a owl:NamedIndividual, ex:ValveRemovalProcess ;
+    rdfs:label "removal of Supplier X valve 001"@en ;
+    ex:hasRemovalPlant ex:Plant001 ;
+    ex:hasRemovedValve ex:SupplierXValve001 ;
+    bfo:BFO_0000063 ex:ValveInstallation002 .
+
+#################################################################
+# Replacement valve
+#
+# This is a new material artefact individual. It can be checked
+# against the same RequiredValveDesign class/specification.
+#################################################################
+
+ex:ReplacementValve002
+    a owl:NamedIndividual,
+      ex:FullBoreValve ;
+    rdfs:label "replacement valve 002"@en ;
+    iof:hasComponentPartAtAllTimes ex:ReplacementValveSeat002 ;
+    bfo:BFO_0000056 ex:ValveInstallation002 .
+
+ex:ReplacementValveSeat002
+    a owl:NamedIndividual,
+      ex:PTFEValveSeat ;
+    rdfs:label "replacement PTFE valve seat 002"@en .
+
+ex:ValveInstallation002
+    a owl:NamedIndividual, ex:ValveInstallationProcess ;
+    rdfs:label "installation of replacement valve 002"@en ;
+    ex:hasInstallationPlant ex:Plant001 ;
+    ex:hasInstalledValve ex:ReplacementValve002 .

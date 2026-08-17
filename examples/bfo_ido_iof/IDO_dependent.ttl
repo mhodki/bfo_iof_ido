@@ -1,0 +1,232 @@
+@prefix : <http://rds.posccaesar.org/ontology/lis14/ont/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix om: <http://www.ontology-of-units-of-measure.org/resource/om-2/> .
+@prefix dol: <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#> .
+@prefix lis: <http://rds.posccaesar.org/ontology/lis14/rdl/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix iof-av: <https://spec.industrialontologies.org/ontology/core/meta/AnnotationVocabulary/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix lis-ont: <http://rds.posccaesar.org/ontology/lis14/ont/> .
+@base <http://rds.posccaesar.org/ontology/lis14/ont/core> .
+
+###  http://rds.posccaesar.org/ontology/lis14/rdl/Capability
+lis:Capability rdf:type owl:Class ;
+               rdfs:subClassOf lis:Disposition ;
+               rdfs:isDefinedBy <http://rds.posccaesar.org/ontology/lis14/ont/core> ;
+               rdfs:label "Capability" ;
+               rdfs:seeAlso obo:MF_0000043 ,
+                            obo:NCIT_C74979 ,
+                            obo:SIO_000112 ,
+                            lis:hasCapability ;
+               skos:example "The capability of a motor to generate power, of a pump to generate head and flow. The capability to use a hammer as a paperweight, which is not its primary capability (function)." ;
+               iof-av:naturalLanguageDefinition "A disposition which when realized serves a positive or desired outcome." .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource lis:Capability ;
+   owl:annotatedProperty rdfs:seeAlso ;
+   owl:annotatedTarget obo:MF_0000043 ;
+   iof-av:explanatoryNote "MF_0000043 is 'capability'."
+ ] .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource lis:Capability ;
+   owl:annotatedProperty rdfs:seeAlso ;
+   owl:annotatedTarget obo:NCIT_C74979 ;
+   iof-av:explanatoryNote "NCIT_C74979 is 'capability'."
+ ] .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource lis:Capability ;
+   owl:annotatedProperty rdfs:seeAlso ;
+   owl:annotatedTarget obo:SIO_000112 ;
+   iof-av:explanatoryNote "SIO_000112 is 'capability'."
+ ] .
+
+
+###  http://rds.posccaesar.org/ontology/lis14/rdl/Dependent
+lis:Dependent rdf:type owl:Class ;
+              owl:disjointWith lis:Object ,
+                               lis:Temporal ;
+              rdfs:isDefinedBy <http://rds.posccaesar.org/ontology/lis14/ont/core> ;
+              rdfs:label "Dependent" ;
+              rdfs:seeAlso lis:ActivityProfile ,
+                           lis:hasParticipantQualityQuantifiedAs ,
+                           "ISO 15926-2:2003 'property', 'functional_physical_object'" ;
+              skos:altLabel "Dependent Entity" ;
+              skos:example "The colour of a surface, the temperature of a medium, a technical contact role, the storage-space role of a room." ;
+              skos:scopeNote "Any 'object' will be the bearer of various 'dependent' entities, but any 'temporal' entity has only an indirect relationship to 'dependent's. This is in line with BFO." ,
+                             "The class Dependent is closely related to \"specifically dependent continuant\" in BFO (BFO_0000020)." ;
+              iof-av:adaptedFrom obo:BFO_0000020 ;
+              iof-av:naturalLanguageDefinition "An entity that is an inherent quality or realizable potential of an object." ;
+              iof-av:usageNote "A common need is to relate a measure based on a 'physical quantity' to an 'activity', like average speed to a transport activity. This may not be implemented with an 'average speed' entity that is dependent on the transport. For a suitable representation pattern, see the class 'activity profile' and related resources. A \"shortcut\" approach may use the relation 'has participant quality quantified as'." .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource lis:Dependent ;
+   owl:annotatedProperty iof-av:adaptedFrom ;
+   owl:annotatedTarget obo:BFO_0000020 ;
+   iof-av:explanatoryNote "BFO_0000020 is 'specifically dependent continuant'."
+ ] .
+
+###  http://rds.posccaesar.org/ontology/lis14/rdl/Disposition
+lis:Disposition rdf:type owl:Class ;
+                rdfs:subClassOf lis:Potential ;
+                rdfs:isDefinedBy <http://rds.posccaesar.org/ontology/lis14/ont/core> ;
+                rdfs:label "Disposition" ;
+                rdfs:seeAlso lis:hasDisposition ;
+                skos:example "The disposition of a steel bar to corrode, the disposition of a gasket to leak. The disposition to overflow a memory buffer." ;
+                skos:scopeNote "An object may not lose a disposition without undergoing physical change." ;
+                iof-av:adaptedFrom obo:BFO_0000016 ;
+                iof-av:naturalLanguageDefinition "A potential whose realization is dependent on an object's structure." .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource lis:Disposition ;
+   owl:annotatedProperty iof-av:adaptedFrom ;
+   owl:annotatedTarget obo:BFO_0000016 ;
+   iof-av:explanatoryNote "BFO_0000016 is 'disposition'."
+ ] .
+
+###  http://rds.posccaesar.org/ontology/lis14/rdl/Function
+lis:Function rdf:type owl:Class ;
+             rdfs:subClassOf lis:Capability ;
+             rdfs:isDefinedBy <http://rds.posccaesar.org/ontology/lis14/ont/core> ;
+             rdfs:label "Function" ;
+             rdfs:seeAlso lis:hasFunction ,
+                          "ISO 15926-2:2003 'functional_physical_object'" ;
+             skos:example "The function of a motor to apply a specified torque to a shaft." ;
+             iof-av:adaptedFrom obo:BFO_0000034 ;
+             iof-av:naturalLanguageDefinition "A capability that meets a design requirement." ;
+             iof-av:usageNote "The typical 'function' of a hammer is realized when the hammer participates as the tool in a successful nail-driving activity. If the hammer has multiple functions, such as extracting nails using a claw or shaping objects with a ball, each function should be represented with a distinct individual." .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource lis:Function ;
+   owl:annotatedProperty iof-av:adaptedFrom ;
+   owl:annotatedTarget obo:BFO_0000034 ;
+   iof-av:explanatoryNote "BFO_0000034 is 'function'."
+ ] .
+
+###  http://rds.posccaesar.org/ontology/lis14/rdl/Interest
+lis:Interest rdf:type owl:Class ;
+             rdfs:subClassOf lis:Potential ;
+             rdfs:isDefinedBy <http://rds.posccaesar.org/ontology/lis14/ont/core> ;
+             rdfs:label "Interest" ;
+             skos:example "A plan to act, an approval of a survey." ;
+             iof-av:naturalLanguageDefinition "A potential, the realization of which is of value for the bearer." .
+
+###  http://rds.posccaesar.org/ontology/lis14/rdl/Potential
+lis:Potential rdf:type owl:Class ;
+              rdfs:subClassOf lis:Dependent ;
+              owl:disjointWith lis:Quality ;
+              rdfs:isDefinedBy <http://rds.posccaesar.org/ontology/lis14/ont/core> ;
+              rdfs:label "Potential" ;
+              skos:altLabel "Realizable Entity" ;
+              skos:example "The sealing function of a gasket, the disposition of a steel bar to corrode." ;
+              iof-av:adaptedFrom obo:BFO_0000017 ;
+              iof-av:naturalLanguageDefinition "A dependent entity that can potentially be realised through participation in an activity." ;
+              iof-av:usageNote "Use OWL property chains to enforce constraints on how the bearer needs to participate in order for an activity to count as a realization." .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource lis:Potential ;
+   owl:annotatedProperty iof-av:adaptedFrom ;
+   owl:annotatedTarget obo:BFO_0000017 ;
+   iof-av:explanatoryNote "BFO_0000017 is 'realizable entity'."
+ ] .
+
+###  http://rds.posccaesar.org/ontology/lis14/rdl/Quality
+lis:Quality rdf:type owl:Class ;
+            rdfs:subClassOf lis:Dependent ;
+            rdfs:isDefinedBy <http://rds.posccaesar.org/ontology/lis14/ont/core> ;
+            rdfs:label "Quality" ;
+            rdfs:seeAlso obo:BFO_0000019 ,
+                         obo:PATO_0000001 ,
+                         obo:PATO_0001241 ,
+                         dol:quality ,
+                         ssn:ActuatableProperty ,
+                         ssn:Property ,
+                         "ISO 15926-2:2003 'property'" ;
+            skos:example "The temperature of a fluid stream, the tensile strength of a bolt, the length of a pipeline, the colour of a surface coating, the familiarity of a specialist with a modification procedure, the quality of a window of being open or closed." ;
+            iof-av:explanatoryNote "The class Quality and its subclass PhysicalQuantity are inspired by corresponding classes included in the DOLCE and BFO upper ontologies." ;
+            iof-av:naturalLanguageDefinition "A dependent entity that is present any time its bearer exists." ;
+            iof-av:usageNote "Qualities are in general subject to change over the lifetime of the bearer. The main IDO device for representing quality changes is through 'datum' individuals: see lis:qualityQuantifiedAs." ,
+                             "Qualities should only be used for root properties such as voltage, pressure, etc. Where there are variants such as nominal, rated, actual voltage, modellers should use lis:Quality for voltage and use a subclass of lis:QualityDatum for the moderator (\"nominal\", etc.)" .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource lis:Quality ;
+   owl:annotatedProperty rdfs:seeAlso ;
+   owl:annotatedTarget obo:BFO_0000019 ;
+   iof-av:explanatoryNote "BFO_0000019 is 'quality'."
+ ] .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource lis:Quality ;
+   owl:annotatedProperty rdfs:seeAlso ;
+   owl:annotatedTarget obo:PATO_0000001 ;
+   iof-av:explanatoryNote "PATO_0000001 is 'quality'."
+ ] .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource lis:Quality ;
+   owl:annotatedProperty rdfs:seeAlso ;
+   owl:annotatedTarget obo:PATO_0001241 ;
+   iof-av:explanatoryNote "PATO_0001241 is 'physical object quality', defined in the Information Artifact Ontology as \"A quality which inheres in a continuant\"."
+ ] .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource lis:Quality ;
+   owl:annotatedProperty rdfs:seeAlso ;
+   owl:annotatedTarget dol:quality ;
+   iof-av:explanatoryNote "DOLCE describes qualities as follows: \"Qualities can be seen as the basic entities we can perceive or measure: shapes, colors, sizes, sounds, smells, as well as weights, lengths, electrical charges... 'Quality' is often used as a synonymous of 'property', but this is not the case in this upper ontology: qualities are particulars, properties are universals.  Qualities inhere to entities: every entity (including qualities themselves) comes with certain qualities, which exist as long as the entity exists.\""
+ ] .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource lis:Quality ;
+   owl:annotatedProperty rdfs:seeAlso ;
+   owl:annotatedTarget ssn:ActuatableProperty ;
+   iof-av:explanatoryNote "SSN offers the following as an example for ActuatableProperty, a subclass of Property: \"A window actuator acts by changing the state between a frame and a window. The ability of the window to be opened and closed is its ActuatableProperty.\""
+ ] .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource lis:Quality ;
+   owl:annotatedProperty rdfs:seeAlso ;
+   owl:annotatedTarget ssn:Property ;
+   iof-av:explanatoryNote "SSN defines 'Property' as follows (2017): \"A quality of an entity. An aspect of an entity that is intrinsic to and cannot exist without the entity.\""
+ ] .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource lis:Quality ;
+   owl:annotatedProperty rdfs:seeAlso ;
+   owl:annotatedTarget "ISO 15926-2:2003 'property'" ;
+   iof-av:explanatoryNote "In ISO 15926-2:2003, the term \"quality or characteristic\" is used to explain what the entity type 'property' represents (clause 5.2.26.5, notes 1 and 2). Note 2 reads, \"The types of characteristic or quality, such as temperature or density, are instances of class_of_property.\""
+ ] .
+
+###  http://rds.posccaesar.org/ontology/lis14/rdl/Role
+lis:Role rdf:type owl:Class ;
+         rdfs:subClassOf lis:Potential ;
+         rdfs:isDefinedBy <http://rds.posccaesar.org/ontology/lis14/ont/core> ;
+         rdfs:label "Role" ;
+         rdfs:seeAlso lis:hasRole ,
+                      "ISO 15926-2:2003 'role', 'role_and_domain'" ;
+         skos:example "The role an individual person takes in a work situation, such as a manager. A student role." ,
+                      "The role of an interior space (a 'site') as a meeting room is realized when it serves as the space for conducting meetings. The site may be assigned a storage room role at a different time." ;
+         skos:scopeNote "This class is intended to serve the same purpose as the ISO 15926-2:2003 'role' entity type, as well as the same-named BFO class (BFO_0000023)." ;
+         iof-av:adaptedFrom obo:BFO_0000023 ;
+         iof-av:naturalLanguageDefinition "A potential that is assigned to an object." ;
+         iof-av:usageNote "As with any 'potential', the existence of a role is dependent on its bearer. A particular meeting room's role may therefore not be transferred to a different room; a different role individual with similar classification would be needed." .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource lis:Role ;
+   owl:annotatedProperty iof-av:adaptedFrom ;
+   owl:annotatedTarget obo:BFO_0000023 ;
+   iof-av:explanatoryNote "BFO_0000023 is 'role'."
+ ] .
+

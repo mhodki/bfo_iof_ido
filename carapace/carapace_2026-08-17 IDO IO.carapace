@@ -1,0 +1,88 @@
+{
+  "tabs": [
+    {
+      "id": "48bab5a0-f543-4b9f-8998-6c30efbd528b",
+      "name": "IDO IO",
+      "ttlContent": "@prefix ex:   <https://example.org/> .\n@prefix lis:  <http://rds.posccaesar.org/ontology/lis14/rdl/> .\n@prefix owl:  <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n\n<https://example.org/ido-drawing-example>\n    a owl:Ontology .\n\n#################################################################\n# IOF Classes\n#################################################################\n\nlis:PhysicalObject \n    a owl:Class ;\n    rdfs:subClassOf lis:Object ;\n    rdfs:label \"PhysicalObject\"@en .\n\nlis:InformationObject \n    a owl:Class ;\n    rdfs:subClassOf lis:Object ;\n    owl:disjointWith lis:PhysicalObject ;\n    rdfs:label \"InformationObject\"@en .\n\n\n#################################################################\n# Example classes\n#################################################################\n\nex:Pump\n    a owl:Class ;\n    rdfs:subClassOf lis:PhysicalObject ;\n    rdfs:label \"pump\"@en .\n\nex:PDFFile\n    a owl:Class ;\n    rdfs:subClassOf lis:PhysicalObject ;\n    rdfs:label \"PDF file\"@en .\n\n\n#################################################################\n# Pump\n#################################################################\n\nex:Pump101\n    a ex:Pump ;\n    rdfs:label \"Pump 101\"@en .\n\n\n#################################################################\n# Information object\n#################################################################\n\nex:Drawing101\n    a lis:InformationObject ;\n    rdfs:label \"Drawing 101\"@en ;\n\n    # Drawing101 describes/is about Pump101\n    lis:isAbout ex:Pump101 .\n\n\n#################################################################\n# Concrete bearer\n#################################################################\n\nex:Drawing101PDF\n    a ex:PDFFile ;\n    rdfs:label \"Drawing 101 PDF\"@en ;\n\n    # This PDF concretizes the InformationObject Drawing101\n    lis:concretizes ex:Drawing101 .",
+      "parsedPrefixMap": {
+        "https://example.org/": "ex",
+        "http://rds.posccaesar.org/ontology/lis14/rdl/": "lis",
+        "http://www.w3.org/2002/07/owl#": "owl",
+        "http://www.w3.org/2000/01/rdf-schema#": "rdfs"
+      },
+      "settings": {
+        "duplicateExternalNodes": false,
+        "hiddenNamespaces": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+          "http://www.w3.org/2000/01/rdf-schema#",
+          "http://www.w3.org/2002/07/owl#"
+        ],
+        "hiddenEntityTypes": [
+          "blank",
+          "literal"
+        ],
+        "hiddenPredicateUris": [],
+        "hiddenInstanceOfUris": [
+          "http://www.w3.org/2002/07/owl#Ontology"
+        ],
+        "nodeNamePredicate": ""
+      },
+      "locked": true,
+      "camera": {
+        "x": -99.63947192867113,
+        "y": 8.210166308146825,
+        "k": 1
+      },
+      "nodePositions": [
+        {
+          "id": "http://rds.posccaesar.org/ontology/lis14/rdl/PhysicalObject",
+          "x": 557.7786320849211,
+          "y": 186.41199555708755,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://rds.posccaesar.org/ontology/lis14/rdl/Object",
+          "x": 406.7674016161711,
+          "y": 66.41199555708755,
+          "nodeType": "class"
+        },
+        {
+          "id": "http://rds.posccaesar.org/ontology/lis14/rdl/InformationObject",
+          "x": 177.77863208492113,
+          "y": 188.41199555708755,
+          "nodeType": "class"
+        },
+        {
+          "id": "https://example.org/Pump",
+          "x": 454.5286320849211,
+          "y": 337.41199555708755,
+          "nodeType": "class"
+        },
+        {
+          "id": "https://example.org/PDFFile",
+          "x": 658.5286320849211,
+          "y": 339.41199555708755,
+          "nodeType": "class"
+        },
+        {
+          "id": "https://example.org/Pump101",
+          "x": 451.5286320849211,
+          "y": 548.4119955570875,
+          "nodeType": "instance"
+        },
+        {
+          "id": "https://example.org/Drawing101",
+          "x": 193.27863208492113,
+          "y": 541.4119955570875,
+          "nodeType": "instance"
+        },
+        {
+          "id": "https://example.org/Drawing101PDF",
+          "x": 651.7786320849211,
+          "y": 659.4119955570875,
+          "nodeType": "instance"
+        }
+      ]
+    }
+  ]
+}
